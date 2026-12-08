@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Wanderson Morais — Portfólio</title>
+<meta name="description" content="Portfólio de Wanderson Morais, desenvolvedor full stack: uma jornada interativa por um mapa antigo desenhado a nanquim.">
+<meta name="theme-color" content="#2E2013">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&amp;family=Cinzel+Decorative:wght@700&amp;family=Cinzel:wght@400;600;700&amp;family=IM+Fell+English+SC&amp;family=IM+Fell+English:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="page" id="page" style="--accent: #8A3418; min-height: 100vh">
+
+<svg class="ink-defs" aria-hidden="true" focusable="false">
+<defs>
+<filter id="inkwob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="3.4" stroke="#3B2512" stroke-width=".9"/></pattern>
+<pattern id="hatchDense" width="2.1" height="2.1" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><line x1="0" y1="0" x2="0" y2="2.1" stroke="#3B2512" stroke-width=".9"/></pattern>
+<pattern id="cross" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V3 M0 0 H3" stroke="#3B2512" stroke-width=".8"/></pattern>
+</defs>
+</svg>
+
+<nav class="topnav" aria-label="Diário de viagem">
+<div class="nav-inner">
+<p class="nav-title">Diário de Viagem</p>
+<ul class="nav-links">
+<li><a class="nav-link" data-region="acampamento" href="#acampamento"><span class="num">I</span>Acampamento</a></li>
+<li><a class="nav-link" data-region="vila" href="#vila"><span class="num">II</span>Vila</a></li>
+<li><a class="nav-link" data-region="biblioteca" href="#biblioteca"><span class="num">III</span>Biblioteca</a></li>
+<li><a class="nav-link" data-region="fortaleza" href="#fortaleza"><span class="num">IV</span>Fortaleza</a></li>
+<li><a class="nav-link" data-region="treinamento" href="#treinamento"><span class="num">V</span>Treinamento</a></li>
+<li><a class="nav-link" data-region="guilda" href="#guilda"><span class="num">VI</span>Guilda</a></li>
+<li><a class="nav-link" data-region="porto" href="#porto"><span class="num">VII</span>Porto</a></li>
+</ul>
+</div>
+</nav>
+
+<main class="map" id="map">
+<div class="cam">
+<div class="map-layers">
+
+<svg class="map-art" viewBox="0 0 1280 5900" aria-hidden="true" focusable="false">
+<defs>
+<filter id="stain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0028 0.0022" numOctaves="4" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0.48  0 0 0 0 0.32  0 0 0 0 0.15  0 0 0 1.5 -0.62"/></filter>
+<filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.14  0 0 0 0.9 -0.3"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.16  0 0 0 0 0.07  0 0 0 0.22 0"/></filter>
+<filter id="burn"><feGaussianBlur stdDeviation="38"/></filter>
+<filter id="burn2"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1280" height="5900" fill="#DCC497"/>
+<rect width="1280" height="5900" filter="url(#mottle)" opacity=".5"/>
+<rect width="1280" height="5900" filter="url(#stain)" opacity=".6"/>
+<rect width="1280" height="5900" filter="url(#grain)"/>
+<rect x="0" y="0" width="1280" height="5900" fill="none" stroke="#4A2C10" stroke-width="150" opacity=".7" filter="url(#burn)"/>
+<rect x="0" y="0" width="1280" height="5900" fill="none" stroke="#3A220C" stroke-width="26" opacity=".55" filter="url(#burn2)"/>
+</svg>
+
+<img class="map-ink" decoding="async" src="assets/mapa/mapa-1.svg" alt="">
+<img class="map-ink" decoding="async" src="assets/mapa/mapa-2.svg" alt="">
+<img class="map-ink" decoding="async" src="assets/mapa/mapa-3.svg" alt="">
+<img class="map-ink" decoding="async" src="assets/mapa/mapa-4.svg" alt="">
+
+<svg class="map-labels" viewBox="0 0 1280 5900" aria-hidden="true" focusable="false">
+<rect x="16" y="16" width="1248" height="5868" fill="none" stroke="#3B2512" stroke-width="1.6"/>
+<rect x="22" y="22" width="1236" height="5856" fill="none" stroke="#3B2512" stroke-width="6" stroke-dasharray="48 48" opacity=".9"/>
+<rect x="28" y="28" width="1224" height="5844" fill="none" stroke="#3B2512" stroke-width="1.2"/>
+<g font-family="IM Fell English, serif" font-style="italic" font-size="14">
+<text class="map-label" x="1236" y="900" text-anchor="end">O 61°</text><text class="map-label" x="1236" y="3600" text-anchor="end">O 60°</text>
+<text class="map-label" x="44" y="1820">N 3°40′</text><text class="map-label" x="44" y="3020">N 3°10′</text><text class="map-label" x="44" y="4220">N 2°40′</text>
+</g>
+<g text-anchor="middle">
+<text class="map-label" x="150" y="418" font-size="21" letter-spacing="5">Tepui do Kernel</text>
+<text class="map-label" x="790" y="1226" font-size="25" letter-spacing="6">Planícies do Lavrado</text>
+<text class="map-label" x="250" y="1222" font-size="15" letter-spacing="3" transform="rotate(-3 250 1222)">Rio Merge</text>
+<text class="map-label" x="100" y="752" font-size="13" letter-spacing="2">Enseada</text>
+<text class="map-label" x="100" y="770" font-size="13" letter-spacing="2">do Debug</text>
+<text class="map-label" x="150" y="1578" font-size="19" letter-spacing="3">Bosque das Branches</text>
+<text class="map-label" x="196" y="1806" font-size="16" letter-spacing="3">Campos de Commit</text>
+<text class="map-label" x="1105" y="2088" font-size="19" letter-spacing="4">Serra dos Algoritmos</text>
+<text class="map-label" x="1050" y="2166" font-size="13" letter-spacing="2">Círculo das Runas</text>
+<text class="map-label" x="1236" y="2570" font-size="15" letter-spacing="4" transform="rotate(90 1236 2570)">Baía dos Pull Requests</text>
+<text class="map-label" x="170" y="2938" font-size="18" letter-spacing="4">Montes do Legado</text>
+<text class="map-label" x="236" y="3330" font-size="16" letter-spacing="3" transform="rotate(-72 236 3330)">Rio Refatora</text>
+<text class="map-label" x="1104" y="3748" font-size="18" letter-spacing="3">Terras de Homologação</text>
+<text class="map-label" x="1110" y="4204" font-size="19" letter-spacing="4">Pântano dos Bugs</text>
+<text class="map-label" x="1236" y="4330" font-size="14" letter-spacing="3" transform="rotate(90 1236 4330)">Golfo do Conflito</text>
+<text class="map-label" x="820" y="4398" font-size="15" letter-spacing="2" transform="rotate(5 820 4398)">Riacho do Hotfix</text>
+<text class="map-label" x="170" y="4427" font-size="14" letter-spacing="2">Lago das Exceções</text>
+<text class="map-label" x="224" y="4990" font-size="15" letter-spacing="3" transform="rotate(-78 224 4990)">Rio Deploy</text>
+<text class="map-label" x="640" y="5818" font-size="30" letter-spacing="9">Mar dos Deploys</text>
+<text class="map-label" x="1160" y="5852" font-size="14" letter-spacing="2">Ilha do Backup</text>
+<text class="map-label" x="60" y="5843" font-size="12">0</text><text class="map-label" x="160" y="5843" font-size="12">5</text><text class="map-label" x="260" y="5843" font-size="12">10</text>
+<text class="map-label" x="296" y="5862" font-size="13" text-anchor="start" letter-spacing="2">léguas</text>
+</g>
+</svg>
+
+<svg class="ambient" viewBox="0 0 1280 5900" aria-hidden="true" focusable="false">
+<g fill="none" stroke="#3B2512" stroke-width="1.1" stroke-linecap="round">
+<path class="wv" d="M78 5760 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M168 5790 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M238 5730 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv2" d="M318 5770 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M378 5722 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M588 5760 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv" d="M640 5722 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M700 5772 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M850 5760 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv2" d="M1140 5700 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M1210 5742 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M1068 5840 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv" d="M928 5850 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M150 5742 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M1178 5855 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv" d="M1098 2470 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M1180 2520 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M1120 2650 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv2" d="M1150 2725 q6 -6 12 0 q6 -6 12 0"/><path class="wv" d="M130 800 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M52 920 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv" d="M1120 4350 q6 -6 12 0 q6 -6 12 0"/><path class="wv2" d="M1205 4330 q6 -6 12 0 q6 -6 12 0"/>
+<path class="wv2" d="M132 4442 q4 -4 8 0 q4 -4 8 0"/><path class="wv" d="M198 4404 q4 -4 8 0 q4 -4 8 0"/>
+</g>
+<g transform="translate(1010 5760)"><g class="ship-a">
+<path d="M-56 13 q5 -5 10 0 q5 -5 10 0 M34 12 q5 -5 10 0 q5 -5 10 0 M-10 16 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#3B2512" stroke-width=".9" stroke-linecap="round"/>
+<g class="bob" stroke="#3B2512" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-12 -62 L-40 -6 M-12 -62 L14 -52 L44 -6" fill="none" stroke-width=".5"/>
+<path d="M-40 -6 L44 -6 L30 10 L-30 10 Z" fill="#E6D3AA" stroke-width="1.4"/>
+<path d="M-40 -6 L44 -6 L30 10 L-30 10 Z" fill="url(#hatchDense)" stroke="none" opacity=".75"/>
+<path d="M-36 -1 H38" stroke-width=".8"/>
+<path d="M-12 -6 V-62 M14 -6 V-52 M-40 -6 L-58 -22" fill="none" stroke-width="1.6"/>
+<path d="M-30 -58 Q-12 -61 6 -58 L7 -40 Q-12 -35 -31 -40 Z M-31 -37 Q-12 -40 7 -37 L8 -16 Q-12 -11 -32 -16 Z" fill="#EBDDBB" stroke-width="1.1"/>
+<path d="M-2 -56 V-41 M1 -56 V-41 M4 -57 V-41 M-2 -35 V-17 M1 -35 V-16 M4 -36 V-16" fill="none" stroke-width=".5"/>
+<path d="M-1 -48 Q14 -51 29 -48 L30 -32 Q14 -27 -2 -32 Z M-2 -29 Q14 -32 30 -29 L31 -12 Q14 -8 -2 -12 Z" fill="#EBDDBB" stroke-width="1.1"/>
+<path d="M22 -47 V-32 M25 -48 V-32 M28 -48 V-32 M22 -28 V-12 M25 -29 V-12 M28 -29 V-12" fill="none" stroke-width=".5"/>
+<path d="M-12 -62 L-1 -59 L-12 -56 Z" style="fill: var(--accent)" stroke-width=".8"/>
+</g></g></g>
+<g transform="translate(905 5672) scale(.55)"><g class="ship-b">
+<path d="M-56 13 q5 -5 10 0 q5 -5 10 0 M34 12 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#3B2512" stroke-width="1.4" stroke-linecap="round"/>
+<g class="bob" stroke="#3B2512" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-40 -6 L44 -6 L30 10 L-30 10 Z" fill="#E6D3AA" stroke-width="2"/>
+<path d="M-40 -6 L44 -6 L30 10 L-30 10 Z" fill="url(#hatchDense)" stroke="none" opacity=".75"/>
+<path d="M-12 -6 V-62 M14 -6 V-52" fill="none" stroke-width="2.4"/>
+<path d="M-30 -58 Q-12 -61 6 -58 L7 -40 Q-12 -35 -31 -40 Z M-31 -37 Q-12 -40 7 -37 L8 -16 Q-12 -11 -32 -16 Z M-1 -48 Q14 -51 29 -48 L30 -32 Q14 -27 -2 -32 Z M-2 -29 Q14 -32 30 -29 L31 -12 Q14 -8 -2 -12 Z" fill="#EBDDBB" stroke-width="1.8"/>
+<path d="M-12 -62 L-1 -59 L-12 -56 Z" style="fill: var(--accent)" stroke-width="1.2"/>
+</g></g></g>
+<g fill="none" stroke="#3B2512" stroke-width=".8">
+<g class="smoke" transform="translate(240.4 1455.5)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke late" transform="translate(192.2 1498.3)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke" transform="translate(224.4 1334)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke late" transform="translate(191 1579.2)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke" transform="translate(264 1748.5)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke late" transform="translate(295.9 3081.4)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke" transform="translate(295.4 4589.9)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke late" transform="translate(142 4564)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke" transform="translate(143.7 4678.1)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke late" transform="translate(247.6 4757.2)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke" transform="translate(829 5299)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke late" transform="translate(735.4 5300.8)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+<g class="smoke" transform="translate(875.6 5363.9)"><circle r="2.2"/><circle r="2.2"/><circle r="2.2"/></g>
+</g>
+<g fill="none" stroke-linecap="round">
+<path class="fall" d="M108.3 266 V341 M111.5 266 V341" stroke="#F3E8D0" stroke-width="1.6"/>
+<path class="fall b" d="M109.9 268 V340" stroke="#3B2512" stroke-width=".7"/>
+<path class="fall" d="M1130.6 479 V527 M1133.8 479 V527" stroke="#F3E8D0" stroke-width="1.6"/>
+<path class="fall b" d="M1132.2 481 V526" stroke="#3B2512" stroke-width=".7"/>
+<g class="spray" stroke="#3B2512" stroke-width=".7" transform="translate(110 342)"><circle cx="-5" r="2"/><circle cx="1" r="2.4"/><circle cx="6" r="1.8"/></g>
+<g class="spray" stroke="#3B2512" stroke-width=".7" transform="translate(1132 528)"><circle cx="-4" r="1.8"/><circle cx="1" r="2.1"/><circle cx="5" r="1.6"/></g>
+</g>
+<g stroke="#3B2512" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(520 940)"><path d="M-7 0 L7 -3 M-7 -3 L7 0" stroke-width="2" fill="none"/><path class="flame" d="M0 -2 C-6 -7 -3 -13 0 -19 C2 -13 6 -9 5 -5 C4 -3 2 -2 0 -2 Z" fill="#EBDDBB" stroke-width="1.1"/><path class="flame" d="M0 -3 C-2 -6 -1 -9 0 -12 C1 -9 2 -7 1.5 -5 Z" fill="#8A3418" stroke="none"/><circle class="ember" cx="0" cy="-16" r=".9" fill="#8A3418" stroke="none"/><circle class="ember e2" cx="-2" cy="-14" r=".8" fill="#8A3418" stroke="none"/><circle class="ember e3" cx="2" cy="-15" r=".8" fill="#8A3418" stroke="none"/></g>
+<g transform="translate(750 1000)"><path d="M-7 0 L7 -3 M-7 -3 L7 0" stroke-width="2" fill="none"/><path class="flame" d="M0 -2 C-6 -7 -3 -13 0 -19 C2 -13 6 -9 5 -5 C4 -3 2 -2 0 -2 Z" fill="#EBDDBB" stroke-width="1.1"/><path class="flame" d="M0 -3 C-2 -6 -1 -9 0 -12 C1 -9 2 -7 1.5 -5 Z" fill="#8A3418" stroke="none"/><circle class="ember" cx="0" cy="-16" r=".9" fill="#8A3418" stroke="none"/><circle class="ember e2" cx="-2" cy="-14" r=".8" fill="#8A3418" stroke="none"/><circle class="ember e3" cx="2" cy="-15" r=".8" fill="#8A3418" stroke="none"/></g>
+</g>
+</svg>
+
+<svg class="fog" viewBox="0 0 1280 5900" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="fogFade" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="90"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<pattern id="fogHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="9" stroke="#2E1D0E" stroke-width=".6" opacity=".35"/></pattern>
+<mask id="fogMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="5900">
+<rect width="1280" height="5900" fill="#FFFFFF"/>
+<g id="fogEdge" transform="translate(0 6600)">
+<rect x="0" y="-6400" width="1280" height="6200" fill="#000000"/>
+<path d="M0 -200 L1280 -200 L1280 30 L1200 70 L1120 20 L1040 55 L960 5 L880 45 L800 80 L720 30 L640 60 L560 10 L480 50 L400 85 L320 35 L240 65 L160 15 L80 50 L0 25 Z" fill="url(#fogFade)"/>
+<ellipse cx="260" cy="20" rx="90" ry="26" fill="#000000" opacity=".35"/><ellipse cx="700" cy="40" rx="120" ry="30" fill="#000000" opacity=".3"/><ellipse cx="1080" cy="10" rx="80" ry="24" fill="#000000" opacity=".35"/>
+</g>
+</mask>
+</defs>
+<g mask="url(#fogMask)">
+<rect width="1280" height="5900" fill="#8E6E40" opacity=".74"/>
+<rect width="1280" height="5900" fill="url(#fogHatch)"/>
+<g font-family="IM Fell English, serif" font-style="italic" font-size="44" letter-spacing="6" fill="#2E1D0E" opacity=".5" text-anchor="middle">
+<text x="640" y="1860">Terra Incógnita</text>
+<text x="640" y="3020">Hic sunt dracones</text>
+<text x="640" y="4320">Terra Incógnita</text>
+<text x="640" y="5640">Mares não navegados</text>
+</g>
+</g>
+</svg>
+
+<svg class="trail-svg" viewBox="0 0 1280 5900" aria-hidden="true" focusable="false">
+<defs>
+<mask id="trailReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="5900">
+<path id="trailPath" d="M640 820 C640 1050 300 1150 358 1500 C410 1820 900 1900 922 2250 C960 2700 430 2760 384 3100 C330 3800 860 3720 896 3950 C910 4300 400 4300 384 4650 C370 5000 760 5050 768 5400" fill="none" stroke="#FFFFFF" stroke-width="24" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"/>
+</mask>
+</defs>
+<path d="M640 820 C640 1050 300 1150 358 1500 C410 1820 900 1900 922 2250 C960 2700 430 2760 384 3100 C330 3800 860 3720 896 3950 C910 4300 400 4300 384 4650 C370 5000 760 5050 768 5400" fill="none" stroke="#8A3418" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="0.5 14" mask="url(#trailReveal)"/>
+<g id="adventurer" transform="translate(768 5400)">
+<ellipse cx="1" cy="1.5" rx="15" ry="3.6" fill="#3B2512" opacity=".25"/>
+<g id="advFace" transform="scale(1 1)">
+<g id="advBody" class="adv" transform="scale(1.12)" stroke="#3B2512" stroke-linecap="round" stroke-linejoin="round">
+<g class="leg legB"><path d="M-1.5 -23 L-2 -12" fill="none" stroke-width="3.4" stroke="#5A3A1E"/><g class="shin"><path d="M-2 -12.5 L-2.5 -3" fill="none" stroke-width="3" stroke="#5A3A1E"/><path d="M-5.5 0 L0 0 L0.5 -2 L-0.5 -4.5 L-4 -4.5 Z" fill="#3B2512" stroke-width=".8"/></g></g>
+<g class="arm armB"><path d="M-1 -38 L-4 -31 L-5 -26" fill="none" stroke-width="2.6" stroke="#5A3A1E"/><circle cx="-5" cy="-25" r="1.6" fill="#E6D3AA" stroke-width=".8"/></g>
+<g class="adv-body">
+<g class="cape"><path d="M-3 -42 C-8 -37 -12 -30 -15 -19 C-12 -18 -9 -19 -7 -17 C-5 -19 -3 -19 -1 -18 L-1 -40 Z" fill="#E6D3AA" stroke-width="1.3"/><path d="M-6 -37 C-9 -31 -11 -26 -13 -20 M-4 -36 C-6 -31 -8 -25 -9 -19 M-2 -36 C-3 -31 -4 -25 -5 -19" fill="none" stroke-width=".55"/></g>
+<path d="M-12 -43 L-4 -43 L-4 -28 L-12 -28 Q-13 -35 -12 -43 Z" fill="#E6D3AA" stroke-width="1.2"/>
+<path d="M-12 -43 L-4 -43 L-4 -28 L-12 -28 Q-13 -35 -12 -43 Z" fill="url(#hatch)" stroke="none"/>
+<path d="M-11 -35 H-5" fill="none" stroke-width=".9"/>
+<path d="M-13 -47 L-3 -47 Q-1 -45 -3 -43 L-13 -43 Q-15 -45 -13 -47 Z" fill="#E6D3AA" stroke-width="1.1"/>
+<path d="M-10 -47 V-43 M-6 -47 V-43" fill="none" stroke-width=".7"/>
+<path d="M-3 -41 C-4 -35 -4 -28 -5 -22 L6 -22 C6 -28 5 -35 3.5 -41 Q0 -43 -3 -41 Z" fill="#EBDDBB" stroke-width="1.3"/>
+<path d="M2 -40 C3.5 -34 4 -28 4.5 -23 M3.5 -39 C4.5 -34 5 -29 5.3 -24" fill="none" stroke-width=".5"/>
+<path d="M-4.5 -27 L5.5 -27" fill="none" stroke-width="1.8"/>
+<rect x="-0.2" y="-28.4" width="2.6" height="2.8" fill="#EBDDBB" stroke-width=".7"/>
+<path d="M-4.6 -22 L6.2 -22 L6.6 -19 L-5 -19 Z" fill="#EBDDBB" stroke-width="1"/>
+<path d="M1 -46 L1 -42" fill="none" stroke-width="2.4" stroke="#5A3A1E"/>
+<path d="M-3 -49 C-3 -53 4 -54 5 -50 L6.6 -48 L5 -47.4 C5 -45 3 -43.6 0.6 -43.8 C-2 -44 -3 -46 -3 -49 Z" fill="#E6D3AA" stroke-width="1.2"/>
+<circle cx="3.2" cy="-49.2" r=".85" fill="#3B2512" stroke="none"/>
+<path d="M-9.5 -52.4 Q0 -55.6 10 -52.2 Q1 -50.4 -9.5 -52.4 Z" fill="#3B2512" stroke-width=".9"/>
+<path d="M-4 -53.4 Q-3.4 -60 1.4 -60.4 Q5.4 -60 5.6 -53.6 Q0.6 -52.6 -4 -53.4 Z" fill="#E6D3AA" stroke-width="1.1"/>
+<path d="M2.5 -60 L4.5 -53.8 M4 -59.4 L5.4 -54" fill="none" stroke-width=".55"/>
+<path d="M-4 -54.4 H5.6" fill="none" stroke-width="1.3"/>
+<path d="M-3.6 -55 C-8 -58 -11 -63 -10 -68 C-7 -64 -5 -60 -2.4 -56.4 Z" style="fill: var(--accent)" stroke-width=".8"/>
+<path d="M-3.4 -55.4 C-6.4 -59 -8.4 -63 -9.6 -67" fill="none" stroke-width=".5"/>
+<path d="M12 -60 L10 2" fill="none" stroke-width="2" stroke="#5A3A1E"/>
+<path d="M12 -60 C15 -63 17 -59 14 -57.4 C12.4 -56.8 11.6 -58.4 12.6 -59" fill="none" stroke-width="1.3"/>
+<path d="M11.6 -50 L12.8 -48 M11.2 -46 L12.4 -44" fill="none" stroke-width=".7"/>
+<path d="M2 -38 L6.5 -33 L10.6 -36" fill="none" stroke-width="2.6" stroke="#5A3A1E"/>
+<circle cx="11" cy="-36.4" r="1.7" fill="#E6D3AA" stroke-width=".8"/>
+</g>
+<g class="leg legA"><path d="M1.5 -23 L2.5 -12" fill="none" stroke-width="3.4" stroke="#3B2512"/><g class="shin"><path d="M2.5 -12.5 L2.5 -3" fill="none" stroke-width="3" stroke="#3B2512"/><path d="M0 0 L6 0 Q7.4 -1.4 6 -2.8 L4 -4.5 L0.5 -4.5 Z" fill="#3B2512" stroke-width=".8"/></g></g>
+</g>
+</g>
+</g>
+</svg>
+</div>
+</div>
+
+
+<header id="acampamento" class="hero">
+<p class="kicker">Carta da jornada de</p>
+<h1>Wanderson Morais</h1>
+<p class="role">Desenvolvimento Full Stack</p>
+<p class="motto">Uma jornada entre código, criatividade e qualidade. Cada projeto é uma nova região a explorar.</p>
+<p class="tags">Python · Django · FastAPI · Next.js · TypeScript · Boa Vista – RR</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#vila">Iniciar jornada<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 V14 M3 9 L8 14 L13 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn btn-ghost" href="#fortaleza">Ver projetos</a>
+</div>
+<p class="scroll-hint">Role para explorar o mapa<svg width="18" height="26" viewBox="0 0 18 26" aria-hidden="true"><path d="M9 2 V22" stroke="#3B2512" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/><path d="M4 18 L9 23 L14 18" fill="none" stroke="#3B2512" stroke-width="1.6" stroke-linecap="round"/></svg></p>
+</header>
+
+<a data-region="acampamento" class="poi at-camp" href="#acampamento" aria-label="Etapa 1: Acampamento Inicial — Apresentação">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 82 C20 79 70 79 92 82" fill="none" stroke="#3B2512" stroke-width="1.4"/>
+<path d="M12 80 L42 24 L72 80 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2.2"/>
+<path d="M42 24 L72 80 L52 80 L44 52 Z" fill="url(#hatch)"/>
+<path d="M42 24 L44 52 L52 80" fill="none" stroke="#3B2512" stroke-width="1.2"/>
+<path d="M42 50 L33 80 L50 80 Z" fill="#3B2512"/>
+<path d="M30 46 L22 62 M27 54 L20 68" stroke="#3B2512" stroke-width=".8"/>
+<path d="M42 24 V9" stroke="#3B2512" stroke-width="2"/>
+<path d="M42 9 L55 12.5 L42 16 Z" fill="url(#cross)" stroke="#3B2512" stroke-width="1.2"/>
+<path d="M73 81 L91 74 M73 74 L91 81" stroke="#3B2512" stroke-width="3"/>
+<path class="flame" d="M82 74 C75 67 78 60 82 52 C83 59 89 61 88 68 C88 72 85 74 82 74 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.4"/>
+<path d="M84 58 C86 62 88 66 86 71 C85 73 83 74 82 74 C85 70 85 64 84 58 Z" fill="url(#hatchDense)"/>
+<path d="M78 46 q2 -3 0 -6 M86 44 q2 -3 0 -6" fill="none" stroke="#3B2512" stroke-width=".8"/>
+<path d="M8 86 l-2 -6 M12 86 l1 -7 M64 86 l-1 -6 M60 86 l-2 -5" stroke="#3B2512" stroke-width=".9"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Acampamento Inicial</span><span class="poi-step">I · Apresentação</span></span>
+</a>
+
+<a data-region="vila" class="poi at-vila" href="#vila" aria-label="Etapa 2: Vila de Origem — Sobre mim">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 86 C24 82 70 83 94 86" fill="none" stroke="#3B2512" stroke-width="1.3"/>
+<path d="M30 84 L34 36 L52 36 L56 84 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M46 36 L52 36 L56 84 L49 84 Z" fill="url(#hatch)"/>
+<path d="M31 60 C38 62 48 62 55 60 M32 46 C38 48 48 48 53 46" fill="none" stroke="#3B2512" stroke-width=".7"/>
+<path d="M28 38 L43 22 L58 38 Z" fill="url(#hatchDense)" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M41 50 h5 v7 h-5 Z" fill="#3B2512"/>
+<path d="M39 84 V74 A4 4 0 0 1 47 74 V84 Z" fill="#3B2512"/>
+<g stroke="#3B2512" stroke-width="1.3" fill="none">
+<path d="M43 28 L16 6 M43 28 L70 4 M43 28 L66 52 M43 28 L14 46"/>
+<path d="M30 17 L22 26 M24 12 L16 21 M36 22 L28 31"/>
+<path d="M56 16 L64 25 M62 11 L70 20 M50 21 L58 30"/>
+<path d="M55 41 L48 48 M60 46 L53 53"/>
+<path d="M30 37 L25 30 M24 41 L19 34"/>
+</g>
+<path d="M16 6 L24 12 L30 17 L36 22 L28 31 L22 26 L16 21 L10 14 Z M70 4 L62 11 L56 16 L50 21 L58 30 L64 25 L70 20 L76 12 Z" fill="none" stroke="#3B2512" stroke-width=".7"/>
+<circle cx="43" cy="28" r="2.6" fill="#3B2512"/>
+<rect x="62" y="64" width="24" height="20" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M58 66 L74 52 L90 66 Z" fill="url(#hatch)" stroke="#3B2512" stroke-width="1.8"/>
+<rect x="68" y="70" width="6" height="6" fill="url(#cross)" stroke="#3B2512" stroke-width="1"/>
+<path d="M78 84 V74 H84 V84" fill="#3B2512"/>
+<path d="M6 86 l-1 -7 M10 86 l2 -8 M14 86 l-2 -6 M92 86 l1 -6" stroke="#3B2512" stroke-width=".9"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Vila de Origem</span><span class="poi-step">II · Sobre mim</span></span>
+</a>
+
+<section id="vila" data-region="vila" class="panel p-vila" aria-labelledby="h-vila">
+<p class="kicker">Região II · Vila de Origem</p>
+<h2 id="h-vila">Sobre mim</h2>
+<svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7 H70 M110 7 H180" stroke="#3B2512" stroke-width="1"/><path d="M90 1 L96 7 L90 13 L84 7 Z" fill="#3B2512"/><circle cx="76" cy="7" r="2" fill="#3B2512"/><circle cx="104" cy="7" r="2" fill="#3B2512"/></svg>
+<p>Atua na Defensoria Pública de Roraima no desenvolvimento e manutenção de sistemas web. Tem interesse em front-end, back-end, APIs, orientação a objetos e boas práticas de programação.</p>
+<dl class="facts">
+<dt>Formação</dt><dd>Ciência da Computação — Universidade Federal de Roraima (UFRR), desde 2021. Conclusão prevista: dezembro de 2026.</dd>
+<dt>Intercâmbio</dt><dd>Estudos em Engenharia de Sistemas na Colômbia (2024, 5 meses).</dd>
+<dt>Idiomas</dt><dd>Espanhol (intermediário) · Inglês (básico)</dd>
+<dt>Objetivo</dt><dd>Atuar como Desenvolvedor Full Stack, do front-end ao back-end, com foco em qualidade de código, manutenção de sistemas e soluções eficientes.</dd>
+</dl>
+</section>
+
+<a data-region="biblioteca" class="poi at-bib" href="#biblioteca" aria-label="Etapa 3: Biblioteca Arcana — Habilidades">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M54 86 V52 L62 46 L64 40 L70 42 L72 36 L78 38 L80 44 L86 46 V86 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M54 52 L62 46 L64 40 L70 42 L72 36 L78 38 L80 44 L86 46 L86 52 Z" fill="url(#hatch)"/>
+<path d="M64 62 h10 v14 h-10 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.4"/>
+<path d="M69 62 V76 M64 67 H74 M64 71.5 H74" stroke="#3B2512" stroke-width=".9"/>
+<path d="M76 86 L86 74 M80 86 L86 79 M54 74 L60 68 M54 80 L62 72" stroke="#3B2512" stroke-width=".7"/>
+<path d="M28 86 V36 C28 34 52 34 52 36 V86 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M44 35 C48 35 52 35.5 52 36 V86 H45 C47 70 47 50 44 35 Z" fill="url(#hatchDense)"/>
+<path d="M24 36 H56 V30 H24 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M24 30 V25 H28 V30 M32 30 V25 H36 V30 M40 30 V25 H44 V30 M48 30 V25 H52 V30 M56 30 V25" fill="none" stroke="#3B2512" stroke-width="1.5"/>
+<path d="M26 36 c1 3 3 3 4 0 c1 3 3 3 4 0 c1 3 3 3 4 0 c1 3 3 3 4 0 c1 3 3 3 4 0 c1 3 3 3 4 0 c1 3 3 3 4 0" fill="none" stroke="#3B2512" stroke-width="1"/>
+<path d="M22 25 L40 2 L58 25 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M40 2 L58 25 L44 25 Z" fill="url(#cross)"/>
+<path d="M40 2 L32 25 M40 2 L37 25" stroke="#3B2512" stroke-width=".7"/>
+<circle cx="40" cy="1" r="2" fill="#3B2512"/>
+<path d="M35 56 V48 A5 5 0 0 1 45 48 V56 Z" fill="url(#cross)" stroke="#3B2512" stroke-width="1.5"/>
+<path d="M33 57 H47 M35 54 V57 M38 54 V57 M41 54 V57 M44 54 V57" stroke="#3B2512" stroke-width="1"/>
+<path d="M35 74 V67 A5 5 0 0 1 45 67 V74 Z" fill="url(#cross)" stroke="#3B2512" stroke-width="1.5"/>
+<path d="M34 86 V80 A6 6 0 0 1 46 80 V86 Z" fill="#3B2512"/>
+<path d="M30 44 h4 M30 62 h3 M48 44 h3 M30 78 h3 M48 62 h3" stroke="#3B2512" stroke-width=".8"/>
+<path d="M28 86 C24 76 30 70 26 60 C24 54 30 50 28 44" fill="none" stroke="#3B2512" stroke-width="1"/>
+<path d="M26 72 c-3 -1 -4 -4 -2 -5 M28 58 c-3 0 -4 -3 -2 -4 M27 50 c-3 -1 -3 -3 -1 -4" fill="none" stroke="#3B2512" stroke-width=".8"/>
+<path d="M78 12 L80 18 L86 20 L80 22 L78 28 L76 22 L70 20 L76 18 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width=".9"/>
+<path d="M12 40 L13.4 44 L17 45.4 L13.4 46.8 L12 51 L10.6 46.8 L7 45.4 L10.6 44 Z" fill="#3B2512"/>
+<path d="M14 86 l-1 -7 M18 86 l2 -8 M90 86 l1 -6" stroke="#3B2512" stroke-width=".9"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Biblioteca Arcana</span><span class="poi-step">III · Habilidades</span></span>
+</a>
+
+<section id="biblioteca" data-region="biblioteca" class="panel p-bib" aria-labelledby="h-bib">
+<p class="kicker">Região III · Biblioteca Arcana</p>
+<h2 id="h-bib">Habilidades</h2>
+<svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7 H70 M110 7 H180" stroke="#3B2512" stroke-width="1"/><path d="M90 1 L96 7 L90 13 L84 7 Z" fill="#3B2512"/><circle cx="76" cy="7" r="2" fill="#3B2512"/><circle cx="104" cy="7" r="2" fill="#3B2512"/></svg>
+<p>Conhecimentos reunidos ao longo do caminho. Escolha um item para abrir seu pergaminho.</p>
+<div class="cats" id="skillCats"></div>
+<div class="scroll-note" aria-live="polite">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 6 H26 C29 6 29 11 26 11 H24 V26 C24 30 20 30 20 26 V28 H8 C5 28 5 23 8 23 V8" fill="#EFE2C2" stroke="#3B2512" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 13 H20 M11 17 H20 M11 21 H17" stroke="#3B2512" stroke-width="1.2"/></svg>
+<div>
+<p class="sn-title" id="skillName"></p>
+<p class="sn-text" id="skillDesc"></p>
+<p class="sn-proj" id="skillProj"></p>
+</div>
+</div>
+</section>
+
+<a data-region="fortaleza" class="poi at-fort" href="#fortaleza" aria-label="Etapa 4: Fortaleza dos Projetos — Projetos">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 88 C24 84 72 84 96 88" fill="none" stroke="#3B2512" stroke-width="1.3"/>
+<rect x="18" y="52" width="60" height="34" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M18 52 V46 H24 V52 H30 V46 H36 V52 M60 52 V46 H66 V52 H72 V46 H78 V52" fill="none" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M22 60 h8 M34 64 h6 M24 72 h6 M62 60 h8 M66 72 h8 M58 78 h6 M28 80 h6" stroke="#3B2512" stroke-width=".8"/>
+<path d="M4 86 V34 H26 V86 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M18 34 H26 V86 H18 Z" fill="url(#hatch)"/>
+<path d="M4 34 V27 H9 V34 H13 V27 H17 V34 H21 V27 H26 V34" fill="none" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M70 86 V34 H92 V86 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M84 34 H92 V86 H84 Z" fill="url(#hatchDense)"/>
+<path d="M70 34 V27 H75 V34 H79 V27 H83 V34 H87 V27 H92 V34" fill="none" stroke="#3B2512" stroke-width="1.8"/>
+<rect x="36" y="26" width="24" height="26" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M52 26 H60 V52 H52 Z" fill="url(#hatch)"/>
+<path d="M33 28 L48 12 L63 28 Z" fill="url(#cross)" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M48 12 V2" stroke="#3B2512" stroke-width="1.8"/><path d="M48 2 L60 5 L48 8 Z" fill="#8A3418"/>
+<path d="M39 86 V70 A9 9 0 0 1 57 70 V86 Z" fill="#3B2512"/>
+<path d="M42 86 V72 M48 86 V69 M54 86 V72" stroke="#E6D3AA" stroke-width="1"/>
+<rect x="11" y="44" width="6" height="9" fill="#3B2512"/><rect x="77" y="44" width="6" height="9" fill="#3B2512"/><rect x="45" y="34" width="6" height="9" fill="#3B2512"/>
+<path d="M8 66 h5 M10 76 h6 M74 64 h5 M76 76 h5" stroke="#3B2512" stroke-width=".8"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Fortaleza dos Projetos</span><span class="poi-step">IV · Projetos</span></span>
+</a>
+
+<section id="fortaleza" data-region="fortaleza" class="panel p-fort" aria-labelledby="h-fort">
+<p class="kicker">Região IV · Fortaleza dos Projetos</p>
+<h2 id="h-fort">Projetos</h2>
+<svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7 H70 M110 7 H180" stroke="#3B2512" stroke-width="1"/><path d="M90 1 L96 7 L90 13 L84 7 Z" fill="#3B2512"/><circle cx="76" cy="7" r="2" fill="#3B2512"/><circle cx="104" cy="7" r="2" fill="#3B2512"/></svg>
+<article class="proj" style="border-top: none; padding-top: 0; margin-top: 0">
+<h3>Radar de Contratações<span class="seal">Destaque</span></h3>
+<p class="what">Sistema em desenvolvimento na Defensoria Pública de Roraima.</p>
+<dl class="mini">
+<dt>Objetivo</dt><dd><span class="ph">[problema que o sistema resolve]</span></dd>
+<dt>Resultado</dt><dd><span class="ph">[resultado verificável, se houver]</span></dd>
+</dl>
+<ul class="tech"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Next.js</li><li>TypeScript</li></ul>
+<div class="links"><a href="#fortaleza"><span class="ph">[repositório]</span></a><a href="#fortaleza"><span class="ph">[aplicação]</span></a></div>
+</article>
+<div class="proj-row">
+<article class="proj">
+<h3>SOLAR</h3>
+<p class="what">Sistema de atendimento da Defensoria — desenvolvimento e manutenção.</p>
+<ul class="tech"><li>Python</li><li>Django</li><li>Java</li><li>PostgreSQL</li><li>Docker</li></ul>
+</article>
+<article class="proj">
+<h3>Portal da Transparência</h3>
+<p class="what">Desenvolvimento do novo portal da Defensoria.</p>
+<ul class="tech"><li>Django</li><li>PostgreSQL</li></ul>
+</article>
+</div>
+<div class="proj-row">
+<article class="proj">
+<h3>Site institucional</h3>
+<p class="what">Desenvolvimento e manutenção do site da Defensoria.</p>
+<ul class="tech"><li>Django</li><li>Java</li><li>PostgreSQL</li></ul>
+</article>
+<article class="proj">
+<h3>Maloca das iCoisas</h3>
+<p class="what">Projeto de extensão sobre Internet das Coisas (IoT) na saúde.</p>
+<ul class="tech"><li>IoT</li><li>Capacitação</li></ul>
+</article>
+</div>
+</section>
+
+<a data-region="treinamento" class="poi at-campo" href="#treinamento" aria-label="Etapa 5: Campo de Treinamento — QA e Testes">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 88 C24 84 72 84 96 88" fill="none" stroke="#3B2512" stroke-width="1.3"/>
+<path d="M40 64 L32 86 M60 64 L68 86 M36 76 H64" stroke="#3B2512" stroke-width="2.6"/>
+<circle cx="50" cy="42" r="25" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<circle cx="50" cy="42" r="17" fill="url(#hatch)" stroke="#3B2512" stroke-width="1.5"/>
+<circle cx="50" cy="42" r="9" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.5"/>
+<circle cx="50" cy="42" r="3.4" fill="#8A3418"/>
+<path d="M66 54 C62 62 54 67 46 67" fill="none" stroke="#3B2512" stroke-width="1"/>
+<path d="M51 41 L84 22" stroke="#3B2512" stroke-width="2"/>
+<path d="M84 22 L90 15 M84 22 L93 21 M80 24 L86 17 M80 24 L89 24" stroke="#3B2512" stroke-width="1.6"/>
+<path d="M4 86 V64 M14 86 V64 M24 86 V66 M2 70 H26 M2 79 H26" stroke="#3B2512" stroke-width="2"/>
+<path d="M78 86 l-1 -7 M82 86 l2 -8 M88 86 l-1 -6" stroke="#3B2512" stroke-width=".9"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Campo de Treinamento</span><span class="poi-step">V · QA e Testes</span></span>
+</a>
+
+<section id="treinamento" data-region="treinamento" class="panel p-campo" aria-labelledby="h-campo">
+<p class="kicker">Região V · Campo de Treinamento</p>
+<h2 id="h-campo">QA e Testes</h2>
+<svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7 H70 M110 7 H180" stroke="#3B2512" stroke-width="1"/><path d="M90 1 L96 7 L90 13 L84 7 Z" fill="#3B2512"/><circle cx="76" cy="7" r="2" fill="#3B2512"/><circle cx="104" cy="7" r="2" fill="#3B2512"/></svg>
+<div class="qa-grid">
+<div class="qa-item"><h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 L6 12 L14 4" fill="none" stroke="#3B2512" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>QA</h3><p>Testes de software e garantia de qualidade nos sistemas web.</p></div>
+<div class="qa-item"><h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 L1 8 L5 13 M11 3 L15 8 L11 13" fill="none" stroke="#3B2512" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Testes automatizados</h3><p>Testes ponta a ponta com Cypress.</p></div>
+<div class="qa-item"><h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 H14 M2 11 H14 M10 2 L14 5 L10 8 M6 8 L2 11 L6 14" fill="none" stroke="#3B2512" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Testes de API</h3><p><span class="ph">[ferramentas e prática, se houver]</span></p></div>
+<div class="qa-item"><h3><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#3B2512" stroke-width="1.8"/><path d="M11 11 L15 15" stroke="#3B2512" stroke-width="2" stroke-linecap="round"/></svg>Boas práticas</h3><p>Interesse em orientação a objetos e boas práticas de programação.</p></div>
+</div>
+</section>
+
+<a data-region="guilda" class="poi at-guilda" href="#guilda" aria-label="Etapa 6: Guilda dos Aventureiros — Experiência">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 88 C24 84 72 84 96 88" fill="none" stroke="#3B2512" stroke-width="1.3"/>
+<rect x="12" y="46" width="64" height="40" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M12 58 H76 M28 46 V86 M60 46 V86 M12 46 L28 58 M76 46 L60 58 M28 58 L12 70 M60 58 L76 70" stroke="#3B2512" stroke-width="1.1"/>
+<path d="M6 48 L44 18 L82 48 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M44 18 L82 48 L56 48 Z" fill="url(#hatchDense)"/>
+<path d="M44 18 L6 48 L22 48 Z" fill="url(#hatch)"/>
+<path d="M30 40 h4 M36 34 h4 M24 44 h6" stroke="#3B2512" stroke-width=".8"/>
+<path d="M44 18 V6" stroke="#3B2512" stroke-width="1.8"/><path d="M44 6 L56 9 L44 12 Z" fill="#8A3418"/>
+<path d="M36 86 V70 A8 8 0 0 1 52 70 V86 Z" fill="#3B2512"/>
+<rect x="16" y="64" width="9" height="10" fill="url(#cross)" stroke="#3B2512" stroke-width="1.3"/><rect x="63" y="64" width="9" height="10" fill="url(#cross)" stroke="#3B2512" stroke-width="1.3"/>
+<path d="M76 54 H90 M84 54 V58" stroke="#3B2512" stroke-width="2"/>
+<path d="M79 58 H89 V66 C89 71 84 74 84 74 C84 74 79 71 79 66 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.6"/>
+<path d="M84 58 H89 V66 C89 71 84 74 84 74 Z" fill="url(#hatchDense)"/>
+<path d="M4 86 l-1 -7 M8 86 l2 -8 M90 86 l1 -6" stroke="#3B2512" stroke-width=".9"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Guilda dos Aventureiros</span><span class="poi-step">VI · Experiência</span></span>
+</a>
+
+<section id="guilda" data-region="guilda" class="panel p-guilda" aria-labelledby="h-guilda">
+<p class="kicker">Região VI · Guilda dos Aventureiros</p>
+<h2 id="h-guilda">Experiência</h2>
+<svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7 H70 M110 7 H180" stroke="#3B2512" stroke-width="1"/><path d="M90 1 L96 7 L90 13 L84 7 Z" fill="#3B2512"/><circle cx="76" cy="7" r="2" fill="#3B2512"/><circle cx="104" cy="7" r="2" fill="#3B2512"/></svg>
+<ol class="timeline">
+<li>
+<p class="tl-when">2025 — atual</p>
+<p class="tl-org">Defensoria Pública de Roraima</p>
+<p class="tl-role">Estagiário</p>
+<ul>
+<li>Desenvolvimento e manutenção do site institucional.</li>
+<li>Desenvolvimento do Radar de Contratações.</li>
+<li>Desenvolvimento e manutenção do SOLAR.</li>
+<li>Desenvolvimento do novo Portal da Transparência.</li>
+<li>Organização de demandas técnicas e colaboração com a equipe.</li>
+</ul>
+</li>
+<li>
+<p class="tl-when">2023 — 2024</p>
+<p class="tl-org">Maloca das iCoisas</p>
+<p class="tl-role">Projeto de extensão</p>
+<ul><li>Capacitação em Internet das Coisas (IoT) na saúde.</li><li>Apoio técnico, planejamento de aulas e materiais para redes sociais.</li></ul>
+</li>
+</ol>
+</section>
+
+<a data-region="porto" class="poi at-porto" href="#porto" aria-label="Etapa 7: Porto de Destino — Contato">
+<span class="pin" aria-hidden="true"><span class="pin-text">Você está aqui</span><svg width="14" height="10" viewBox="0 0 14 10"><path d="M0 0 H14 L7 10 Z" fill="#8A3418"/></svg></span>
+<svg class="poi-icon" viewBox="0 0 96 96" aria-hidden="true">
+<g filter="url(#inkwob)" stroke-linecap="round" stroke-linejoin="round">
+<path class="rays" d="M38 26 L8 14 M38 28 L4 30 M58 26 L88 14 M58 28 L92 30" stroke="#3B2512" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M20 84 C24 76 36 74 48 75 C60 74 72 76 76 84 Z" fill="url(#hatch)" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M38 80 L42 32 H54 L58 80 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="2"/>
+<path d="M50 32 H54 L58 80 H52 Z" fill="url(#hatch)"/>
+<path d="M40.6 48 H55.4 L56.2 58 H39.8 Z M39.2 66 H56.8 L57.4 74 H38.6 Z" fill="url(#hatchDense)" stroke="#3B2512" stroke-width="1.2"/>
+<rect x="40" y="22" width="16" height="10" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.8"/>
+<path d="M44 22 V32 M48 22 V32 M52 22 V32" stroke="#3B2512" stroke-width=".9"/>
+<path d="M37 22 L48 11 L59 22 Z" fill="#3B2512"/>
+<circle cx="48" cy="9" r="1.8" fill="#3B2512"/>
+<path d="M2 90 q6 -5 12 0 q6 -5 12 0 M58 90 q6 -5 12 0 q6 -5 12 0 M30 94 q6 -4 12 0 q6 -4 12 0" fill="none" stroke="#3B2512" stroke-width="1.2"/>
+<path d="M2 78 H22 L19 84 H5 Z" fill="url(#hatchDense)" stroke="#3B2512" stroke-width="1.4"/>
+<path d="M12 78 V60" stroke="#3B2512" stroke-width="1.5"/><path d="M13 61 C22 66 22 73 13 76 Z" fill="#E6D3AA" stroke="#3B2512" stroke-width="1.2"/>
+</g>
+</svg>
+<span class="poi-text"><span class="poi-name">Porto de Destino</span><span class="poi-step">VII · Contato</span></span>
+</a>
+
+<section id="porto" data-region="porto" class="panel p-porto" aria-labelledby="h-porto">
+<p class="kicker">Região VII · Porto de Destino</p>
+<h2 id="h-porto">Fim da expedição</h2>
+<svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7 H70 M110 7 H180" stroke="#3B2512" stroke-width="1"/><path d="M90 1 L96 7 L90 13 L84 7 Z" fill="#3B2512"/><circle cx="76" cy="7" r="2" fill="#3B2512"/><circle cx="104" cy="7" r="2" fill="#3B2512"/></svg>
+<p>Obrigado por percorrer este mapa. Se quiser propor uma nova jornada, o porto está aberto.</p>
+<ul class="contact-list">
+<li><a href="mailto:wandersonmoraisdesousa@gmail.com"><span class="c-label">E-mail</span><span class="c-val">wandersonmoraisdesousa@gmail.com</span></a></li>
+<li><a href="tel:+5595999674468"><span class="c-label">Telefone</span><span class="c-val">(95) 99967-4468</span></a></li>
+<li><a href="https://www.linkedin.com/"><span class="c-label">LinkedIn</span><span class="c-val">Wanderson de Sousa</span></a></li>
+<li><a href="https://github.com/"><span class="c-label">GitHub</span><span class="c-val ph">[github.com/seu-usuario]</span></a></li>
+</ul>
+</section>
+
+</main>
+
+<footer class="footer">Mapa desenhado a nanquim sépia em HTML, CSS, SVG e JavaScript puro · Wanderson Morais, MMXXVI</footer>
+
+<aside class="compass" aria-label="Indicador de jornada">
+<svg class="compass-dial" viewBox="0 0 60 60" aria-hidden="true">
+<circle cx="30" cy="30" r="27" fill="#E3D2AC" stroke="#3B2512" stroke-width="1.6"/>
+<circle cx="30" cy="30" r="22" fill="none" stroke="#3B2512" stroke-width=".8" stroke-dasharray="1.5 3.2"/>
+<text x="30" y="13" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="8" fill="#3B2512">N</text>
+<g class="needle" id="needle"><path d="M30 10 L34 30 L30 33 L26 30 Z" fill="#8A3418" stroke="#3B2512" stroke-width=".8"/><path d="M30 50 L34 30 L30 27 L26 30 Z" fill="#E3D2AC" stroke="#3B2512" stroke-width=".8"/></g>
+<circle cx="30" cy="30" r="2.4" fill="#E3D2AC" stroke="#3B2512" stroke-width="1"/>
+</svg>
+<div aria-live="polite">
+<p class="c-kicker">Região atual</p>
+<p class="c-name" id="curName">Acampamento Inicial</p>
+<p class="c-meta">Etapa <span id="curStep">1</span> de 7 · <span id="pct">0</span>%</p>
+<div class="c-bar"><div class="c-fill" id="cfill"></div></div>
+</div>
+</aside>
+
+</div>
+</body>
+</html>
